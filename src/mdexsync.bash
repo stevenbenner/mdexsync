@@ -244,6 +244,12 @@ download_chapter() {
 		return
 	fi
 
+	# skip chapters that do not use numeric chapter numbers
+	if [[ ! ${chapter_number} =~ ^[0-9]+([.][0-9]+)?$ ]]; then
+		echo "Found chapter with non-numeric chapter number. Skipping chapter '${chapter_number}'."
+		return
+	fi
+
 	path="$(get_chapter_path "${1}")"
 
 	# skip anything that we already have
