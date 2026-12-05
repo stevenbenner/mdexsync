@@ -114,6 +114,8 @@ get_chapters() {
 	# select only chapters not provided by an official scanlation group
 	# (official releases are linked to other sites and cannot be downloaded by this script)
 	filter+='| select(any(.relationships[]; .type == "scanlation_group" and .attributes.official == true) | not)'
+	# select only chapters that actually include pages
+	filter+='| select(.attributes.pages > 0)'
 	# construct the final list of data - a list of arrays with the following elements:
 	#   col 1: chapter number (or string literal "null" on empty to preserve column)
 	#   col 2: chapter ID
