@@ -152,7 +152,7 @@ cache_title() {
 	local old_cache_path="${XDG_CACHE_HOME:-$HOME/.cache}/${program_name}"
 	local old_index_path="${old_cache_path}/${index_filename}"
 	if [[ -f ${old_index_path}  ]] && [[ ! -e ${index_path} ]]; then
-		mkdir --parents "${cache_path}"
+		mkdir --parents --mode=0700 -- "${cache_path}"
 		mv "${old_index_path}" "${index_path}"
 		rmdir "${old_cache_path}"
 	fi
@@ -170,7 +170,7 @@ cache_title() {
 	fi
 
 	# if we made it this far then there was no title in the index, so add it
-	mkdir --parents "${cache_path}"
+	mkdir --parents --mode=0700 -- "${cache_path}"
 	echo "${1}	${2}" >> "${index_path}"
 	printf '%s' "${2}"
 }
