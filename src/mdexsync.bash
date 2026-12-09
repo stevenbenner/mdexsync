@@ -169,8 +169,14 @@ cache_title() {
 		done < "${index_path}"
 	fi
 
+	# create the file/directory if it does not already exist
+	if [[ ! -e ${index_path} ]]; then
+		mkdir --parents --mode=0700 -- "${cache_path}"
+		touch -- "${index_path}"
+		chmod 0640 -- "${index_path}"
+	fi
+
 	# if we made it this far then there was no title in the index, so add it
-	mkdir --parents --mode=0700 -- "${cache_path}"
 	echo "${1}	${2}" >> "${index_path}"
 	printf '%s' "${2}"
 }
