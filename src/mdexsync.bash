@@ -158,7 +158,7 @@ cache_title() {
 	fi
 
 	# try to fetch the title from the index based on the ID
-	if [[ -f "${index_path}" ]]; then
+	if [[ -f ${index_path} ]]; then
 		local -a cache_entry
 		while read -r; do
 			readarray -d $'\t' -t cache_entry < <(printf '%s' "${REPLY}")
