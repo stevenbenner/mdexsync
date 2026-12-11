@@ -309,7 +309,8 @@ download_chapter() {
 			oldversion_chapter=${oldversion_chapter%?}
 			oldversion_path="$(get_chapter_path "${oldversion_chapter[@]}")"
 			if [[ -d ${oldversion_path} ]] && diff "${oldversion_path}" "${temp_dir}" > /dev/null 2>&1; then
-				echo "Chapter ${chapter_number} version ${chapter_version} content is identical to existing v${i}. Renaming existing directory to v${chapter_version}."
+				echo "Chapter ${chapter_number} version ${chapter_version} content is identical to existing v${i}." \
+					"Renaming existing directory to v${chapter_version}."
 				rm --recursive "${temp_dir}"
 				if ! mv -- "${oldversion_path}" "${path}"; then
 					err "Failed to rename directory '${oldversion_path}' to '${path}'!"
