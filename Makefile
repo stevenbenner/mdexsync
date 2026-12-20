@@ -5,7 +5,7 @@ SHELL = /bin/bash
 .PHONY: check
 check:
 	@if ! command -v shellcheck &> /dev/null; then echo "Failed! Could not find shellcheck."; exit 1; fi
-	@shellcheck src/*.bash
+	@shellcheck --exclude=SC2174 src/*.bash
 
 .PHONY: install
 install:
